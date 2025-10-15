@@ -47,6 +47,8 @@ char compile_process_peek_char(struct lex_process*lex_process)
     char c=getc(compiler->cfile.fp);
     // 将字符 c 推回到文件流 compiler->cfile.fp 中，使得下一次调用 getc 或类似函数时，会先读取这个被推回的字符。
     ungetc(c,compiler->cfile.fp);
+    //只是预读，所以先读取字符（getc）再推回字符（ungetc）
+    //函数返回预读到的字符 c，但文件流的状态未改变（因为字符已被推回）。
     return c;
 }
 void compile_process_push_char(struct lex_process*lex_process,char c)

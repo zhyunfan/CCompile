@@ -8,6 +8,20 @@ struct pos
     int col;
     const char*filename;
 };
+//\：行延续符，表示宏定义继续到下一行
+#define NUMERIC_CASE \
+    case '0':       \
+    case '1':       \
+    case '2':       \
+    case '3':       \
+    case '4':       \
+    case '5':       \
+    case '6':       \
+    case '7':       \
+    case '8':       \
+    case '9'
+    
+    
 // 第一个枚举成员，默认从 0 开始，递增
 enum
 {
@@ -29,6 +43,7 @@ struct token
 {
     int type;
     int flags;
+    struct pos pos;
     union 
     {
         char cval;
@@ -94,5 +109,6 @@ void lex_process_free(struct lex_process*process);
 void*lex_process_private(struct lex_process*process);
 struct vector*lex_process_tokens(struct lex_process*process);
 int lex(struct lex_process*process);
-
+void compiler_error(struct compile_process*compiler,const char*msg,...);
+void compiler_warning(struct compile_process*compiler,const char*msg,...);
 #endif //PEACHCOMPILER_H

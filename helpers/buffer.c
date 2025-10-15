@@ -64,6 +64,7 @@ void buffer_write(struct buffer* buffer, char c)
 
 void* buffer_ptr(struct buffer* buffer)
 {
+    // printf("buffer->data:%s",buffer->data);
     return buffer->data;
 }
 

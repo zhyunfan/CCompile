@@ -1,0 +1,39 @@
+--以设置断点查看compile_file函数运行为例：
+    1、gdb ./main
+    2.break compile_file
+    3.run
+    4.next
+    5.查看变量(当test.c文件中写入5837 2837时)：print *lex_process
+        print lex_process
+        print lex_process->token_vec
+        print vector_count(lex_process->token_vec)
+        print *(struct token*)vector_at(lex_process->token_vec,0)
+        print *(struct token*)vector_at(lex_process->token_vec,1)
+        print *(struct token*)vector_at(lex_process->token_vec,2)
+
+--
+    gcc -g monday.c表示用于将 C 源代码文件 monday.c 编译成可执行文件，并附加调试信息（Debug Information），以便使用调试工具（如 gdb）进行调试
+    gdb ./a.out进入调试
+    list 查看内容（有行）
+    b(break) +数字/函数名字 打断点
+    info b查看断点
+    s 跳进
+    shell ls/cat monday1.c/...输入终端命令
+    set logging on日志
+--观察点
+    (gdb) print &i
+    $1 = (int *) 0x7fffffffdd6c
+    (gdb) watch *0x7fffffffdd6c
+    Hardware watchpoint 2: *0x7fffffffdd6c
+    (gdb) info watchpoints
+    Num     Type           Disp Enb Address            What
+    2       hw watchpoint  keep y                      *0x7fffffffdd6c
+
+    然后一直n如果观察点的值变化了就会输出其值
+--在系统运行时调试
+    临时设置为 0（重启后失效）：
+        echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
+    gdb -p 13360（通过./a.out &，可以通过ps -ef | grep a.out查看）
+    
+
+
