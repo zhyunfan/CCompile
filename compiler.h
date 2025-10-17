@@ -2,6 +2,10 @@
 #define PEACHCOMPILER_H
 #include<stdio.h>
 #include<stdbool.h>
+#include<string.h>
+#define S_EQ(str,str2)  \
+        (str&&str2&&(strcmp(str,str2)==0))
+        
 struct pos
 {
     int line;
@@ -21,7 +25,25 @@ struct pos
     case '8':       \
     case '9'
     
-    
+#define OPERATOR_CASE_EXCLUDING_DIVISION    \
+    case '+':                               \
+    case '-':                               \
+    case '*':                               \
+    case '>':                               \
+    case '<':                               \
+    case '^':                               \
+    case '%':                               \
+    case '!':                               \
+    case '=':                               \
+    case '_':                               \
+    case '|':                               \
+    case '&':                               \
+    case '(':                               \
+    case '[':                               \
+    case ',':                               \
+    case '.':                               \
+    case '?':                               
+
 // 第一个枚举成员，默认从 0 开始，递增
 enum
 {
